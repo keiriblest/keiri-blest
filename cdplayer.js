@@ -1,4 +1,4 @@
-/* Reproductor Preview v6: misma idea (el disco sale de la caja y entra
+/* Reproductor Preview v7 (aspecto y lógica v5): misma idea (el disco sale de la caja y entra
    en el reproductor), animación solo con transform/opacity (WAAPI).
    Sin Three, sin monkey-patch de requestAnimationFrame: nada aquí puede
    congelar la página ni sobrevivir a cerrar la ficha. */
@@ -23,49 +23,50 @@ const find=()=>{
 
 const css=document.createElement('style');
 css.textContent=`.dwrap{position:relative}.stage{z-index:2}
-.cdf{position:absolute;z-index:5;border-radius:50%;pointer-events:none;will-change:transform,opacity;background:conic-gradient(from 215deg,rgba(255,255,255,.75),rgba(190,205,225,.3) 16%,rgba(255,255,255,.12) 34%,rgba(225,200,215,.32) 52%,rgba(255,255,255,.65) 72%,rgba(180,205,220,.26) 88%,rgba(255,255,255,.75)),radial-gradient(circle,#e9ebef,#c9ccd4 58%,#aeb2bc);box-shadow:0 26px 44px rgba(0,0,0,.3),inset 0 0 0 1px rgba(255,255,255,.55)}
-.cdf::before{content:'';position:absolute;inset:31%;border-radius:50%;background-image:var(--discimg);background-size:cover;background-position:center;box-shadow:0 0 0 1px rgba(255,255,255,.5)}
-.cdf::after{content:'';position:absolute;left:50%;top:50%;width:9.5%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(12,12,16,.92) 0 34%,rgba(255,255,255,.85) 37% 46%,rgba(120,124,134,.9) 50%,transparent 72%)}
-.cdp{--h:150;--s:90%;--ac:hsl(var(--h) var(--s) 58%);display:none;flex-direction:column;align-items:center;gap:26px;width:min(540px,100%);margin-top:44px}
+.cdf{position:absolute;z-index:5;border-radius:50%;pointer-events:none;will-change:transform,opacity;background-size:cover;background-position:center;-webkit-mask:radial-gradient(circle,transparent 10%,#000 10.8%);mask:radial-gradient(circle,transparent 10%,#000 10.8%);filter:drop-shadow(0 22px 26px rgba(0,0,0,.4))}
+.cdf::after{content:'';position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 210deg,rgba(255,255,255,.55),transparent 18%,rgba(255,255,255,.16) 36%,transparent 54%,rgba(255,255,255,.45) 74%,transparent 90%)}
+.cdp{--h:150;--s:90%;--ac:hsl(var(--h) var(--s) 66%);--ac2:hsl(var(--h) var(--s) 42%);--acd:hsl(var(--h) 22% 10%);--acd2:hsl(var(--h) 22% 5%);display:none;flex-direction:column;align-items:center;gap:18px;width:min(560px,100%);margin-top:40px}
 .cdp.on{display:flex;animation:up .55s both cubic-bezier(.2,.8,.2,1)}
-.cdp-dev{position:relative;width:100%;display:grid;grid-template-columns:1fr 104px;align-items:center;gap:22px;padding:34px 28px 28px;border-radius:28px;background:color-mix(in srgb,var(--card) 68%,transparent);border:1px solid var(--line);box-shadow:0 26px 64px rgba(0,0,0,.1);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);transition:box-shadow .7s ease}
-html[data-theme='dark'] .cdp-dev{box-shadow:0 26px 64px rgba(0,0,0,.45)}
-.cdp.in .cdp-dev{box-shadow:0 26px 64px rgba(0,0,0,.12),0 0 54px hsl(var(--h) var(--s) 55%/.2)}
-.cdp-slot{position:absolute;top:15px;left:28px;right:28px;height:5px;border-radius:99px;background:color-mix(in srgb,var(--text) 78%,transparent);opacity:.82;transition:box-shadow .35s ease}
-.cdp.ins .cdp-slot{box-shadow:0 0 18px 3px var(--ac)}
-.cdp-lcd{display:flex;flex-direction:column;gap:12px;min-width:0;text-align:left;color:var(--text)}
-.cdp-head{display:flex;align-items:center;gap:14px;min-width:0}
-.cdp-thumb{width:54px;height:54px;flex:none;border-radius:12px;object-fit:cover;box-shadow:0 10px 24px rgba(0,0,0,.18),inset 0 0 0 1px rgba(255,255,255,.2)}
-.cdp-ti{font-size:1.02rem;font-weight:650;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cdp-sub{margin-top:3px;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-.cdp-tm{display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums}
-.cdp-t{color:var(--text);font-weight:600}
-.cdp-bar{height:3px;border-radius:99px;background:color-mix(in srgb,var(--text) 12%,transparent);overflow:hidden}
-.cdp-bar i{display:block;height:100%;width:0;background:var(--ac);border-radius:99px;will-change:width}
-.cdp-win{position:relative;width:104px;height:104px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--text) 7%,transparent),transparent 72%);box-shadow:inset 0 0 0 1px var(--line)}
-.cdp-win::after{content:'';position:absolute;inset:0;border-radius:50%;background:linear-gradient(135deg,rgba(255,255,255,.18),transparent 42%);pointer-events:none}
-.cdp-disc{position:absolute;inset:5px;border-radius:50%;background:conic-gradient(from 215deg,rgba(255,255,255,.72),rgba(190,205,225,.28) 16%,rgba(255,255,255,.1) 34%,rgba(225,200,215,.3) 52%,rgba(255,255,255,.62) 72%,rgba(180,205,220,.24) 88%,rgba(255,255,255,.72)),radial-gradient(circle,#e9ebef,#c9ccd4 58%,#aeb2bc);opacity:0;transition:opacity .45s ease;animation:cdspin 3.2s linear infinite;animation-play-state:paused;will-change:transform;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)}
-.cdp-disc::before{content:'';position:absolute;inset:31%;border-radius:50%;background-image:var(--discimg);background-size:cover;background-position:center;box-shadow:0 0 0 1px rgba(255,255,255,.5)}
-.cdp-disc::after{content:'';position:absolute;left:50%;top:50%;width:10%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(12,12,16,.92) 0 34%,rgba(255,255,255,.85) 37% 46%,transparent 72%)}
+.cdp-dev{position:relative;width:100%;display:grid;grid-template-columns:1fr 112px;align-items:center;gap:20px;padding:46px 26px 24px;border-radius:30px;background:var(--card);border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.12);transition:box-shadow .6s}
+html[data-theme='dark'] .cdp-dev{box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.cdp.in .cdp-dev{box-shadow:0 24px 60px rgba(0,0,0,.14),0 0 48px hsl(var(--h) var(--s) 55%/.24)}
+.cdp-slot{position:absolute;top:16px;left:26px;right:26px;height:12px;border-radius:10px;background:#050507;box-shadow:inset 0 2px 5px #000;overflow:hidden;transition:box-shadow .3s}
+.cdp.ins .cdp-slot{box-shadow:inset 0 2px 5px #000,0 0 24px 5px var(--ac)}
+.cdp-slot::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,var(--ac),transparent);transform:translateX(-100%);opacity:0}
+.cdp.in .cdp-slot::after{opacity:1;animation:cdscan 2.4s ease-in-out infinite}@keyframes cdscan{to{transform:translateX(100%)}}
+.cdp-lcd{display:flex;flex-direction:column;gap:9px;padding:14px 16px;border-radius:16px;background:linear-gradient(var(--acd),var(--acd2));box-shadow:0 0 0 1px hsl(var(--h) var(--s) 60%/.18),inset 0 2px 10px rgba(0,0,0,.5);color:var(--ac);font-family:ui-monospace,Menlo,monospace;min-width:0}
+.cdp-ti{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cdp-tm{font-size:.82rem;opacity:.85}.cdp-t{font-size:1.6rem;font-weight:600}
+.cdp-bar{height:5px;border-radius:5px;background:hsl(var(--h) var(--s) 66%/.18);overflow:hidden}
+.cdp-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ac2),var(--ac));border-radius:5px;will-change:width}
+.cdp-eq{display:flex;gap:3px;align-items:flex-end;height:14px}
+.cdp-eq u{display:block;width:4px;height:3px;border-radius:2px;background:var(--ac);text-decoration:none;transform-origin:bottom}
+.cdp.run .cdp-eq u{animation:cdeq .7s ease-in-out infinite alternate}
+.cdp-eq u:nth-child(2){animation-delay:-.2s}.cdp-eq u:nth-child(3){animation-delay:-.4s}.cdp-eq u:nth-child(4){animation-delay:-.1s}.cdp-eq u:nth-child(5){animation-delay:-.5s}
+@keyframes cdeq{to{height:14px}}
+.cdp-win{position:relative;width:112px;height:112px;border-radius:50%;background:radial-gradient(circle,#15151a,#050507);box-shadow:0 0 0 5px var(--soft),0 0 0 6px var(--line),inset 0 8px 22px rgba(0,0,0,.5)}
+.cdp-win::before{content:'';position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:radial-gradient(circle,#050507 40%,#8e8e96 42%,#2a2a2f);z-index:2}
+.cdp-win::after{content:'';position:absolute;inset:0;border-radius:50%;background:linear-gradient(135deg,rgba(255,255,255,.16),transparent 40%);z-index:3;pointer-events:none}
+.cdp-disc{position:absolute;inset:6px;border-radius:50%;background-size:cover;background-position:center;opacity:0;transition:opacity .45s;-webkit-mask:radial-gradient(circle,transparent 10%,#000 10.8%);mask:radial-gradient(circle,transparent 10%,#000 10.8%);animation:cdspin 2.4s linear infinite;animation-play-state:paused;will-change:transform}
 .cdp.in .cdp-disc{opacity:1}.cdp.run .cdp-disc{animation-play-state:running}
 @keyframes cdspin{to{transform:rotate(360deg)}}
-.cdp-lc{width:100%;transition:opacity .35s ease}
+.cdp-lc{position:relative;width:100%;padding:14px 20px;border-radius:26px;background:var(--card);border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.06);transition:opacity .35s}
 .cdp.leaving .cdp-lc{opacity:0}
-.cdp-lyr{height:178px;overflow:hidden;text-align:center;mask-image:linear-gradient(180deg,transparent,#000 18%,#000 82%,transparent);-webkit-mask-image:linear-gradient(180deg,transparent,#000 18%,#000 82%,transparent)}
-.cdp-lyr .l{display:none;font-size:1.02rem;line-height:1.8;color:var(--muted);transition:color .3s ease}
+.cdp-lyr{height:190px;overflow:hidden;text-align:center}
+.cdp-lyr .l{display:none;font-size:1.05rem;line-height:1.75;color:var(--muted);transition:color .3s,font-size .3s}
 .cdp-lyr .l.s{display:block;animation:up .45s both}
-.cdp-lyr .l.c{color:var(--text);font-weight:700;font-size:1.42rem;line-height:1.5;letter-spacing:-.02em}
-.cdp-ctl{display:flex;gap:10px}.cdp .fbtn.main{background:var(--text);color:var(--bg)}
-.cdp-att{color:var(--muted);font-size:.74rem;text-align:center}.cdp-att a{text-decoration:underline;text-underline-offset:3px}
-@media(max-width:480px){.cdp-dev{grid-template-columns:1fr 84px;padding:30px 20px 22px;gap:16px}.cdp-slot{left:20px;right:20px}.cdp-win{width:84px;height:84px}.cdp-thumb{width:46px;height:46px}}
-@media(prefers-reduced-motion:reduce){.cdp-disc{animation:none}}`;
+.cdp-lyr .l.c{color:var(--text);font-weight:700;font-size:1.45rem;line-height:1.5}
+.cdp-ctl{display:flex;gap:12px}.cdp .fbtn.main{background:var(--ac2)}
+.cdp-att{color:var(--muted);font-size:.74rem;text-align:center}.cdp-att a{text-decoration:underline}
+@media(max-width:480px){.cdp-dev{grid-template-columns:1fr 88px}.cdp-win{width:88px;height:88px}.cdp-t{font-size:1.3rem}}
+@media(prefers-reduced-motion:reduce){.cdp-disc,.cdp-slot::after,.cdp.run .cdp-eq u{animation:none}}`;
 document.head.appendChild(css);
 
 const P=document.createElement('div');P.className='cdp';
-P.innerHTML=`<div class='cdp-dev'><div class='cdp-slot'></div><div class='cdp-lcd'><div class='cdp-head'><img class='cdp-thumb' alt=''><div style='min-width:0'><div class='cdp-ti'></div><div class='cdp-sub'>Keiri Blest · Preview</div></div></div><div class='cdp-bar'><i></i></div><div class='cdp-tm'><b class='cdp-t'>0:00</b><span class='cdp-d'>0:30</span></div></div><div class='cdp-win'><div class='cdp-disc'></div></div></div><div class='cdp-lc'><div class='cdp-lyr'></div></div><div class='cdp-ctl'><button class='fbtn main cdp-pp' type='button'>Pausar</button><button class='fbtn cdp-x' type='button'>Salir</button></div><small class='cdp-att'>Vista previa de 30 s cortesía de iTunes · <a class='cdp-a' target='_blank' rel='noopener'>Escuchar completa en Apple Music</a></small>`;
+P.innerHTML=`<div class='cdp-dev'><div class='cdp-slot'></div><div class='cdp-lcd'><span class='cdp-ti'></span><span class='cdp-tm'><b class='cdp-t'>0:00</b> / <span class='cdp-d'>0:30</span></span><div class='cdp-bar'><i></i></div><div class='cdp-eq'><u></u><u></u><u></u><u></u><u></u></div></div><div class='cdp-win'><div class='cdp-disc'></div></div></div><div class='cdp-lc'><div class='cdp-lyr'></div></div><div class='cdp-ctl'><button class='fbtn main cdp-pp' type='button'>Pausar</button><button class='fbtn cdp-x' type='button'>Salir</button></div><small class='cdp-att'>Vista previa de 30 s cortesía de iTunes · <a class='cdp-a' target='_blank' rel='noopener'>Escuchar completa en Apple Music</a></small>`;
 dw.appendChild(P);
 
-const q=s=>P.querySelector(s),T=q('.cdp-t'),D=q('.cdp-d'),BAR=q('.cdp-bar i'),TI=q('.cdp-ti'),L=q('.cdp-lyr'),SL=q('.cdp-slot'),DISC=q('.cdp-disc'),B1=q('.cdp-pp'),B2=q('.cdp-x'),A=q('.cdp-a'),TH=q('.cdp-thumb');
+const q=s=>P.querySelector(s),T=q('.cdp-t'),D=q('.cdp-d'),BAR=q('.cdp-bar i'),TI=q('.cdp-ti'),L=q('.cdp-lyr'),SL=q('.cdp-slot'),DISC=q('.cdp-disc'),B1=q('.cdp-pp'),B2=q('.cdp-x'),A=q('.cdp-a');
 const pa=new Audio();pa.preload='auto';
 let cur=null,raf=0,busy=false,fly=null,idx=-1,els=[],gen=0;
 
@@ -115,14 +116,16 @@ const rel=el=>{const a=el.getBoundingClientRect(),b=dw.getBoundingClientRect();
   return{x:a.left-b.left+a.width/2,y:a.top-b.top+a.height/2,w:a.width,h:a.height}};
 
 function makeDisc(e,s){
-  const W=Math.min(s.w,s.h)*.62,d=document.createElement('div');
+  const W=Math.max(s.w,s.h)*.96,d=document.createElement('div');
   d.className='cdf';
-  d.style.cssText=`width:${W}px;height:${W}px;left:${s.x-W/2}px;top:${s.y-W/2}px`;d.style.setProperty('--discimg','url("'+coverOf(e)+'")');
+  d.style.cssText=`width:${W}px;height:${W}px;left:${s.x-W/2}px;top:${s.y-W/2}px;background-image:url("${coverOf(e)}")`;
   dw.appendChild(d);return d;
 }
 /* Vuelo disco→ranura: un solo WAAPI transform/opacity, sin layout. */
 async function flyDisc(e,into){
-  const s=rel(stage),t=rel(SL),dx=t.x-s.x,dy=t.y-s.y;
+  const st=rel(stage),t=rel(SL);let s=st;
+  const bx=box();if(bx&&bx.discOrigin){const o=bx.discOrigin();s={x:st.x-st.w/2+o.x,y:st.y-st.h/2+o.y,w:o.w,h:o.h}}
+  const dx=t.x-s.x,dy=t.y-s.y;
   const el=makeDisc(e,s);fly=el;
   const from=into
     ?[{transform:'translate(0,0) rotate(0deg) scale(.9)',opacity:0},
@@ -143,8 +146,8 @@ async function flyDisc(e,into){
 }
 function setLines(e){
   L.innerHTML='';els=e.lines.map(l=>{const d=document.createElement('div');d.className='l';d.textContent=l.text;L.appendChild(d);return d});
-  idx=-1;DISC.style.setProperty('--discimg','url("'+coverOf(e)+'")');TH.src=coverOf(e);
-  TI.textContent=e.title;
+  idx=-1;DISC.style.backgroundImage='url("'+coverOf(e)+'")';
+  TI.textContent=e.title+' · Keiri Blest';
   A.href='https://music.apple.com/song/'+e.appleId;
 }
 function show(n){idx=n;els.forEach((d,i)=>{d.classList.toggle('s',i<=n);d.classList.toggle('c',i===n)});L.scrollTop=L.scrollHeight}
