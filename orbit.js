@@ -1,6 +1,7 @@
-/* Órbita de Lanzamientos — sustituye solo la presentación de #discografia.
-   Reutiliza las tarjetas existentes de #track (datos y apertura de ficha)
-   y no toca el detalle ni los objetos 3D. */
+/* Órbita de Lanzamientos — presentación de #discografia.
+   Reutiliza las tarjetas existentes de #track (datos y apertura de ficha),
+   orquesta el vuelo a la caja 3D y avisa qué canción está al frente para
+   que index.html precaliente su textura. La caja en sí vive en index.html. */
 (() => {
   const track = document.getElementById('track');
   const vp = document.getElementById('vp');
@@ -15,8 +16,8 @@
 .orb-on #discografia{overflow-x:clip}
 .orb{position:relative;margin:2px 0 4px;background:transparent;color:var(--text);overflow:hidden;overflow-x:clip;isolation:isolate}
 .orb::before{content:'';position:absolute;inset:-4% -12%;z-index:0;background:radial-gradient(52% 46% at 50% 48%,var(--amb,rgba(0,113,227,.3)),transparent 72%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent);mask-composite:intersect;transition:background .8s ease;pointer-events:none}
-.orb-title{position:relative;z-index:2;margin:0;padding:12px 18px 4px;text-align:center;font-size:clamp(2.3rem,6.5vw,4.3rem);font-weight:850;letter-spacing:-.038em;line-height:1.04;text-transform:uppercase;text-wrap:balance;overflow-wrap:break-word;background:linear-gradient(180deg,#48484c 0%,#1d1d1f 52%,#55555b 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;-webkit-text-stroke:1px rgba(29,29,31,.28);filter:drop-shadow(0 10px 26px var(--amb,rgba(0,113,227,.3)))}
-html[data-theme='dark'] .orb-title{background:linear-gradient(180deg,#fff 0%,#f5f5f7 48%,#a7a7ae 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-stroke-color:rgba(245,245,247,.34);filter:drop-shadow(0 0 22px var(--amb,rgba(0,113,227,.3))) drop-shadow(0 8px 30px rgba(0,0,0,.45))}
+.orb-title{position:relative;z-index:2;margin:0;padding:12px 18px 4px;text-align:center;font-size:clamp(2.3rem,6.5vw,4.3rem);font-weight:800;letter-spacing:-.032em;line-height:1.04;text-transform:uppercase;text-wrap:balance;overflow-wrap:break-word;color:var(--text);text-shadow:0 14px 34px var(--amb,rgba(0,113,227,.3))}
+html[data-theme='dark'] .orb-title{text-shadow:0 0 26px var(--amb,rgba(0,113,227,.3)),0 10px 34px rgba(0,0,0,.45)}
 .orb-title.long{font-size:clamp(1.9rem,5vw,3.35rem)}
 .orb-stage{position:relative;z-index:1;height:min(52vw,470px);min-height:370px;perspective:1150px;touch-action:pan-y;cursor:grab}
 .orb-stage:active{cursor:grabbing}
@@ -166,6 +167,9 @@ html[data-theme='dark'] .orb-title{background:linear-gradient(180deg,#fff 0%,#f5
       const left = chip.offsetLeft - (indexBox.clientWidth - chip.offsetWidth) / 2;
       indexBox.scrollTo({ left: Math.max(0, left), behavior: reduced ? 'auto' : 'smooth' });
     }
+    /* Avisa a la caja 3D (index.html) qué canción está al frente para
+       que precaliente su textura en idle: al tocarla, ya está lista. */
+    dispatchEvent(new CustomEvent('orb-front', { detail: frontIndex }));
   }
 
   function animateTo(dest) {
