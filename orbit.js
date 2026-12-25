@@ -12,40 +12,40 @@
   const css = document.createElement('style');
   css.textContent = `
 .orb-on #vp,.orb-on #discografia .head .arrows{display:none}
-.orb{position:relative;margin:6px 0 4px;border-radius:34px;background:#070708;color:#f5f5f7;overflow:hidden;isolation:isolate;box-shadow:0 30px 80px rgba(0,0,0,.28)}
-.orb::before{content:'';position:absolute;inset:0;z-index:0;background:radial-gradient(58% 52% at 50% 46%,var(--amb,rgba(0,113,227,.34)),transparent 72%);transition:background .8s ease;pointer-events:none}
-.orb::after{content:'';position:absolute;left:8%;right:8%;bottom:118px;height:1px;z-index:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);pointer-events:none}
-.orb-ghost{position:absolute;inset:0;z-index:0;display:grid;place-items:center;padding:0 12px;font-weight:800;letter-spacing:-.045em;line-height:.9;text-align:center;text-transform:uppercase;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.13);font-size:clamp(4.2rem,13vw,10.5rem);pointer-events:none;user-select:none;overflow:hidden;white-space:nowrap}
-.orb-stage{position:relative;z-index:1;height:min(58vw,520px);min-height:400px;perspective:1150px;touch-action:pan-y;cursor:grab}
+.orb-on #discografia{overflow-x:clip}
+.orb{position:relative;margin:2px 0 4px;background:transparent;color:var(--text);overflow:hidden;overflow-x:clip;isolation:isolate}
+.orb::before{content:'';position:absolute;inset:-4% -12%;z-index:0;background:radial-gradient(52% 46% at 50% 48%,var(--amb,rgba(0,113,227,.3)),transparent 72%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent);mask-composite:intersect;transition:background .8s ease;pointer-events:none}
+.orb::after{content:'';position:absolute;left:10%;right:10%;bottom:104px;height:1px;z-index:0;background:linear-gradient(90deg,transparent,var(--line),transparent);pointer-events:none}
+.orb-ghost{position:absolute;inset:0;z-index:0;display:grid;place-items:center;padding:0 12px;font-weight:800;letter-spacing:-.045em;line-height:.9;text-align:center;text-transform:uppercase;color:transparent;-webkit-text-stroke:1px rgba(29,29,31,.09);font-size:clamp(4.2rem,13vw,10.5rem);pointer-events:none;user-select:none;overflow:hidden;white-space:nowrap}
+html[data-theme='dark'] .orb-ghost{-webkit-text-stroke-color:rgba(245,245,247,.1)}
+.orb-title{position:relative;z-index:2;margin:0;padding:10px 16px 2px;text-align:center;font-size:clamp(2.3rem,6.5vw,4.4rem);font-weight:800;letter-spacing:-.04em;line-height:1.02;text-wrap:balance;overflow-wrap:break-word}
+.orb-stage{position:relative;z-index:1;height:min(52vw,470px);min-height:370px;perspective:1150px;touch-action:pan-y;cursor:grab}
 .orb-stage:active{cursor:grabbing}
 .orb-item{position:absolute;left:50%;top:47%;width:var(--size,280px);height:var(--size,280px);margin:calc(var(--size,280px)/-2) 0 0 calc(var(--size,280px)/-2);padding:0;border-radius:22px;background:#1c1c1e;box-shadow:0 34px 70px rgba(0,0,0,.55),0 4px 16px rgba(0,0,0,.4);transform-style:preserve-3d;will-change:transform,opacity;-webkit-tap-highlight-color:transparent}
 .orb-item img{width:100%;height:100%;display:block;object-fit:cover;border-radius:22px;pointer-events:none;user-select:none;-webkit-user-drag:none}
 .orb-item::after{content:'';position:absolute;inset:0;border-radius:22px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);pointer-events:none}
-.orb-item:focus-visible{outline:3px solid #fff;outline-offset:5px}
+.orb-item:focus-visible{outline:3px solid var(--blue);outline-offset:5px}
 .orb-item[aria-hidden='true']{pointer-events:none}
-.orb-ui{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 22px 8px}
-.orb-info{min-width:0;text-align:left}
-.orb-info b{display:block;font-size:clamp(1.35rem,3vw,2rem);letter-spacing:-.03em;line-height:1.05;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.orb-info span{display:block;margin-top:5px;color:rgba(245,245,247,.66);font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.orb-nav{display:flex;gap:10px;flex:none}
-.orb-btn{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.1);color:#fff;font-size:1.55rem;line-height:1;transition:background .2s,transform .2s}
-.orb-btn:hover{background:rgba(255,255,255,.2);transform:scale(1.06)}
-.orb-btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.orb-hint{position:relative;z-index:2;margin:0;padding:2px 22px 16px;color:rgba(245,245,247,.52);font-size:.8rem}
-.orb-index{position:relative;z-index:2;display:flex;gap:6px;padding:0 22px 20px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.orb-ui{position:relative;z-index:2;display:grid;grid-template-columns:50px minmax(0,1fr) 50px;align-items:center;gap:14px;padding:0 22px 10px}
+.orb-info{min-width:0;text-align:center}
+.orb-info b{display:block;font-size:clamp(1.05rem,2.4vw,1.35rem);letter-spacing:-.02em;line-height:1.15;text-wrap:balance;overflow-wrap:break-word}
+.orb-info span{display:block;margin-top:4px;color:var(--muted);font-size:.92rem}
+.orb-btn{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--text);font-size:1.55rem;line-height:1;transition:background .2s,transform .2s}
+.orb-btn:hover{background:var(--hover2);transform:scale(1.06)}
+.orb-btn:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.orb-index{position:relative;z-index:2;display:flex;gap:6px;padding:2px 22px 18px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
 .orb-index::-webkit-scrollbar{display:none}
-.orb-chip{flex:none;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.07);color:rgba(245,245,247,.72);font-size:.78rem;transition:background .2s,color .2s}
-.orb-chip:hover{background:rgba(255,255,255,.16);color:#fff}
-.orb-chip.on{background:#f5f5f7;color:#0b0b0d;font-weight:700}
-.orb-chip:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.orb-chip{flex:none;padding:7px 12px;border-radius:999px;background:var(--soft);color:var(--muted);font-size:.78rem;transition:background .2s,color .2s}
+.orb-chip:hover{background:var(--hover2);color:var(--text)}
+.orb-chip.on{background:var(--text);color:var(--bg);font-weight:700}
+.orb-chip:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .orb-fly{position:fixed;z-index:130;border-radius:22px;object-fit:cover;pointer-events:none;box-shadow:0 40px 90px rgba(0,0,0,.5);will-change:transform,opacity}
 @media(max-width:640px){
-  .orb{border-radius:28px}
-  .orb-stage{height:430px;min-height:430px}
-  .orb::after{bottom:132px}
-  .orb-ui{padding:0 16px 8px}
-  .orb-hint{padding:2px 16px 14px}
-  .orb-index{padding:0 16px 18px}
+  .orb-title{padding:6px 10px 0;font-size:clamp(2rem,10.5vw,2.9rem)}
+  .orb-stage{height:400px;min-height:400px}
+  .orb::after{bottom:112px}
+  .orb-ui{grid-template-columns:46px minmax(0,1fr) 46px;padding:0 12px 8px}
+  .orb-index{padding:2px 12px 16px}
   .orb-btn{width:46px;height:46px}
 }
 @media(prefers-reduced-motion:reduce){
@@ -66,19 +66,18 @@
   panel.className = 'orb';
   panel.innerHTML = `
     <div class="orb-ghost" aria-hidden="true"></div>
+    <h3 class="orb-title"></h3>
     <div class="orb-stage" role="group" aria-label="Órbita de lanzamientos. Arrastra o usa las flechas para girar."></div>
     <div class="orb-ui">
+      <button class="orb-btn" type="button" data-dir="-1" aria-label="Lanzamiento anterior">‹</button>
       <div class="orb-info" aria-live="polite"><b></b><span></span></div>
-      <div class="orb-nav">
-        <button class="orb-btn" type="button" data-dir="-1" aria-label="Lanzamiento anterior">‹</button>
-        <button class="orb-btn" type="button" data-dir="1" aria-label="Lanzamiento siguiente">›</button>
-      </div>
+      <button class="orb-btn" type="button" data-dir="1" aria-label="Lanzamiento siguiente">›</button>
     </div>
-    <p class="orb-hint">Arrastra para girar · Toca una portada para traerla al frente y otra vez para abrirla</p>
     <div class="orb-index" role="group" aria-label="Índice de lanzamientos"></div>`;
 
   const stage = panel.querySelector('.orb-stage');
   const ghost = panel.querySelector('.orb-ghost');
+  const titleEl = panel.querySelector('.orb-title');
   const infoB = panel.querySelector('.orb-info b');
   const infoS = panel.querySelector('.orb-info span');
   const indexBox = panel.querySelector('.orb-index');
@@ -150,16 +149,23 @@
     const it = items[frontIndex];
     if (!it) return;
     ghost.textContent = it.title;
+    titleEl.textContent = it.title;
     infoB.textContent = it.title;
     infoS.textContent = [it.sub, it.year].filter(Boolean).join(' · ');
-    panel.style.setProperty('--amb', it.amb || 'rgba(0,113,227,.34)');
+    panel.style.setProperty('--amb', it.amb || 'rgba(0,113,227,.3)');
     indexBox.querySelectorAll('.orb-chip').forEach((c, k) => {
       c.classList.toggle('on', k === frontIndex);
       if (k === frontIndex) c.setAttribute('aria-current', 'true');
       else c.removeAttribute('aria-current');
     });
+    /* Solo se desplaza el contenedor interno del índice. Nunca
+       scrollIntoView: desplaza también ancestros/página y el
+       corrimiento se acumulaba al avanzar con las flechas. */
     const chip = indexBox.children[frontIndex];
-    if (chip) chip.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reduced ? 'auto' : 'smooth' });
+    if (chip && indexBox.clientWidth) {
+      const left = chip.offsetLeft - (indexBox.clientWidth - chip.offsetWidth) / 2;
+      indexBox.scrollTo({ left: Math.max(0, left), behavior: reduced ? 'auto' : 'smooth' });
+    }
   }
 
   function animateTo(dest) {
@@ -241,7 +247,7 @@
         const d = x.getImageData(0, 0, 16, 16).data;
         let r = 0, g = 0, b = 0, n = 0;
         for (let k = 0; k < d.length; k += 4) { r += d[k]; g += d[k + 1]; b += d[k + 2]; n++; }
-        it.amb = `rgba(${r / n | 0},${g / n | 0},${b / n | 0},.42)`;
+        it.amb = `rgba(${r / n | 0},${g / n | 0},${b / n | 0},.3)`;
         if (it.i === frontIndex) paintFront();
       } catch (_) { /* color por defecto */ }
     };

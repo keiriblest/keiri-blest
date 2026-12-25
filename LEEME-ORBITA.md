@@ -1,31 +1,37 @@
-# Órbita de Lanzamientos — qué subir
+# Órbita de Lanzamientos v2 — qué subir
 
-Sube a la raíz del repo `keiri-blest` solo estos dos archivos, sustituyendo el que ya existe:
+Sube a la raíz del repo `keiri-blest`, sin borrar nada más:
 
-- `index.html` (sustituye el actual; el único cambio es que carga `orbit.js` en vez de `stack.js`)
-- `orbit.js` (archivo nuevo)
+- `orbit.js` (sustituye el de la v1)
 
-No borres nada más. `stack.js` se queda en el repo como respaldo, sin usarse.
-No hay que tocar `cdplayer.js`, las portadas ni ningún otro archivo.
+`index.html` no cambia en esta v2: ya carga `orbit.js` desde la v1.
+Si por lo que sea tu `index.html` aún cargara `stack.js`, cambia esa
+referencia a `orbit.js` (es la única línea).
 
-## Qué cambia
+## Qué corrige
 
-Solo la sección Lanzamientos: panel negro con las portadas en órbita 3D
-arrastrable, título fantasma, color ambiente según la portada frontal,
-flechas e índice de títulos. En móvil se ven 3 portadas separadas, sin
-superponerse; en escritorio, 5. Tocar una lateral la trae al frente;
-tocar la frontal la abre con vuelo hacia tu caja 3D de siempre, que no
-se ha tocado. El resto de la página queda igual.
+- Al avanzar con las flechas ya no se descentraliza ni se recorta la
+  información de abajo (pasaba desde DRAGON FREESTYLE 2 y en MOTA):
+  el índice de títulos ahora se desplaza solo por dentro y nunca
+  mueve la página.
+- La órbita ya no es un recuadro negro aparte: se integra con el
+  fondo claro/oscuro de la página y el color ambiente de la portada
+  se funde con los bordes.
+- Fuera el texto de ayuda «Arrastra para girar…».
+- El nombre de la canción va grande encima de las portadas, legible
+  en iPhone y en PC; debajo, título y subtítulo centrados y completos
+  entre las dos flechas.
+- Las portadas siguen sin superponerse.
 
-## Qué probar tras subir
+## Qué probar
 
-1. En el iPhone: que las portadas no se tapen entre sí, arrastrar la
-   órbita a izquierda y derecha y que el scroll vertical siga funcionando.
-2. Tocar una portada lateral (debe girar al frente) y luego la frontal
-   (debe abrir su ficha con la caja 3D, Preview, Reproducir, Letra y Créditos).
-3. Cerrar la ficha y comprobar que la portada vuelve a su sitio.
-4. Flechas e índice de títulos bajo la órbita.
-5. Que Historia, Escuchar, Perfiles y el inicio se vean como antes.
+1. Recarga keiriblest.com y baja a Lanzamientos.
+2. Avanza con la flecha hasta MOTA y vuelve a ZorRiTA: la info de
+   abajo debe verse centrada y completa todo el camino (revisa
+   DRAGON FREESTYLE 2, 214 y MOTA).
+3. Arrastra la órbita, toca una portada lateral y luego la frontal:
+   debe abrir tu caja 3D como siempre, y al cerrar volver a su sitio.
+4. Prueba en modo claro y oscuro.
 
-Si algo falla, para volver atrás basta cambiar en `index.html`
-`orbit.js` por `stack.js`.
+Volver atrás: sube el `orbit.js` de la v1, o cambia en `index.html`
+la referencia `orbit.js` por `stack.js`.
