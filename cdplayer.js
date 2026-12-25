@@ -1,4 +1,4 @@
-/* Reproductor Preview v8 (aspecto y lógica v5, disco con artwork completo): misma idea (el disco sale de la caja y entra
+/* Reproductor Preview v9 (aspecto y lógica v5, disco limpio sin brillo): misma idea (el disco sale de dentro de la caja y entra
    en el reproductor), animación solo con transform/opacity (WAAPI).
    Sin Three, sin monkey-patch de requestAnimationFrame: nada aquí puede
    congelar la página ni sobrevivir a cerrar la ficha. */
@@ -23,9 +23,8 @@ const find=()=>{
 
 const css=document.createElement('style');
 css.textContent=`.dwrap{position:relative}.stage{z-index:2}
-.cdf{position:absolute;z-index:5;border-radius:50%;pointer-events:none;will-change:transform,opacity;background-size:cover;background-position:center;-webkit-mask:radial-gradient(circle,transparent 8.5%,#000 9.3%);mask:radial-gradient(circle,transparent 8.5%,#000 9.3%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);filter:drop-shadow(0 22px 26px rgba(0,0,0,.4))}
-.cdf::before{content:'';position:absolute;left:50%;top:50%;width:19%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:2px solid rgba(255,255,255,.42);box-shadow:inset 0 0 0 5px rgba(0,0,0,.16),0 0 0 1px rgba(0,0,0,.18)}
-.cdf::after{content:'';position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 210deg,rgba(255,255,255,.2),transparent 18%,rgba(255,255,255,.06) 36%,transparent 54%,rgba(255,255,255,.16) 74%,transparent 90%)}
+.cdf{position:absolute;z-index:5;border-radius:50%;pointer-events:none;will-change:transform,opacity;background-size:cover;background-position:center;-webkit-mask:radial-gradient(circle,transparent 8.5%,#000 9.3%);mask:radial-gradient(circle,transparent 8.5%,#000 9.3%);box-shadow:inset 0 0 0 1px rgba(0,0,0,.18);filter:drop-shadow(0 22px 26px rgba(0,0,0,.4))}
+.cdf::before{content:'';position:absolute;left:50%;top:50%;width:19%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:2px solid rgba(0,0,0,.18)}
 .cdp{--h:150;--s:90%;--ac:hsl(var(--h) var(--s) 66%);--ac2:hsl(var(--h) var(--s) 42%);--acd:hsl(var(--h) 22% 10%);--acd2:hsl(var(--h) 22% 5%);display:none;flex-direction:column;align-items:center;gap:18px;width:min(560px,100%);margin-top:40px}
 .cdp.on{display:flex;animation:up .55s both cubic-bezier(.2,.8,.2,1)}
 .cdp-dev{position:relative;width:100%;display:grid;grid-template-columns:1fr 112px;align-items:center;gap:20px;padding:46px 26px 24px;border-radius:30px;background:var(--card);border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.12);transition:box-shadow .6s}
@@ -45,10 +44,9 @@ html[data-theme='dark'] .cdp-dev{box-shadow:0 24px 60px rgba(0,0,0,.55)}
 .cdp.run .cdp-eq u{animation:cdeq .7s ease-in-out infinite alternate}
 .cdp-eq u:nth-child(2){animation-delay:-.2s}.cdp-eq u:nth-child(3){animation-delay:-.4s}.cdp-eq u:nth-child(4){animation-delay:-.1s}.cdp-eq u:nth-child(5){animation-delay:-.5s}
 @keyframes cdeq{to{height:14px}}
-.cdp-win{position:relative;width:112px;height:112px;border-radius:50%;background:radial-gradient(circle,#15151a,#050507);box-shadow:0 0 0 5px var(--soft),0 0 0 6px var(--line),inset 0 8px 22px rgba(0,0,0,.5)}
-.cdp-win::before{content:'';position:absolute;left:50%;top:50%;width:19%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:2px solid rgba(255,255,255,.42);box-shadow:inset 0 0 0 4px rgba(0,0,0,.18),0 0 0 1px rgba(0,0,0,.2);z-index:2;pointer-events:none}
-.cdp-win::after{content:'';position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 210deg,rgba(255,255,255,.14),transparent 22%,rgba(255,255,255,.05) 40%,transparent 58%,rgba(255,255,255,.1) 76%,transparent 90%);z-index:3;pointer-events:none}
-.cdp-disc{position:absolute;inset:2px;border-radius:50%;background-size:cover;background-position:center;opacity:0;transition:opacity .45s;-webkit-mask:radial-gradient(circle,transparent 8.5%,#000 9.3%);mask:radial-gradient(circle,transparent 8.5%,#000 9.3%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);animation:cdspin 2.4s linear infinite;animation-play-state:paused;will-change:transform}
+.cdp-win{position:relative;width:112px;height:112px;border-radius:50%;background:#101014;box-shadow:0 0 0 5px var(--soft),0 0 0 6px var(--line)}
+.cdp-win::before{content:'';position:absolute;left:50%;top:50%;width:19%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:2px solid rgba(0,0,0,.18);z-index:2;pointer-events:none}
+.cdp-disc{position:absolute;inset:2px;border-radius:50%;background-size:cover;background-position:center;opacity:0;transition:opacity .45s;-webkit-mask:radial-gradient(circle,transparent 8.5%,#000 9.3%);mask:radial-gradient(circle,transparent 8.5%,#000 9.3%);box-shadow:inset 0 0 0 1px rgba(0,0,0,.18);animation:cdspin 2.4s linear infinite;animation-play-state:paused;will-change:transform}
 .cdp.in .cdp-disc{opacity:1}.cdp.run .cdp-disc{animation-play-state:running}
 @keyframes cdspin{to{transform:rotate(360deg)}}
 .cdp-lc{position:relative;width:100%;padding:14px 20px;border-radius:26px;background:var(--card);border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.06);transition:opacity .35s}
